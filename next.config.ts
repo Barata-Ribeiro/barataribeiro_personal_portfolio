@@ -5,6 +5,8 @@ const allowedDevOrigins = process.env.ALLOWED_DEV_ORIGINS?.split(',') ?? [];
 const nextConfig: NextConfig = {
     reactStrictMode: true,
     skipTrailingSlashRedirect: true,
+    cacheComponents: true,
+    partialPrefetching: true,
     allowedDevOrigins,
     images: {
         minimumCacheTTL: 31536000,
@@ -18,6 +20,12 @@ const nextConfig: NextConfig = {
     },
     serverExternalPackages: ['postcss', 'sharp'],
     turbopack: {
+        rules: {
+            '*.css': {
+                loaders: ['@tailwindcss/turbopack'],
+                as: '*.css',
+            },
+        },
         resolveAlias: {
             underscore: 'lodash',
         },
@@ -26,6 +34,8 @@ const nextConfig: NextConfig = {
     reactCompiler: true,
     compiler: { removeConsole: true },
     experimental: {
+        agentFeedback: true,
+
         optimizePackageImports: ['radix-ui', 'clsx', 'tailwindcss'],
     },
 };
