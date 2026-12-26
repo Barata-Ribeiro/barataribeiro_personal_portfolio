@@ -1,6 +1,7 @@
 import GitHub from '@/components/icons/github';
 import LinkedIn from '@/components/icons/linkedin';
 import Mail from '@/components/icons/mail';
+import { cacheLife } from 'next/cache';
 import Link from 'next/link';
 import { type ReactNode } from 'react';
 
@@ -45,7 +46,10 @@ const MENU_ITEMS: MenuItem[] = [
     { title: 'Education', href: '#education', label: 'Education Section' },
 ];
 
-export default function Footer() {
+export default async function Footer() {
+    'use cache';
+    cacheLife('hours');
+
     return (
         <footer className="bg-[#201F1D]">
             <div className="container pt-6 pb-4 sm:pt-8">
